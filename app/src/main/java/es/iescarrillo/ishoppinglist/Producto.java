@@ -50,15 +50,9 @@ public class Producto implements Serializable {
     public void setEstado(boolean estado) {
         this.estado = estado;
     }
-
     @Override
     public String toString() {
-        return "Producto{" +
-                "id=" + id +
-                ", nombre='" + nombre + '\'' +
-                ", nota='" + nota + '\'' +
-                ", estado=" + estado +
-                '}';
+        return this.nombre;
     }
 }
 

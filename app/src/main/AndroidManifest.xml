@@ -20,6 +20,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".DetallesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AddProductoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PendientesActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

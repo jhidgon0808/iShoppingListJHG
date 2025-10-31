@@ -1,4 +1,4 @@
 package es.iescarrillo.ishoppinglist;
 
-public class Detalles {
+public class EditarProductoActivity {
 }
