@@ -21,21 +21,21 @@
             android:layout_height="45dp" />
 
         <Button
-            android:id="@+id/aLista"
+            android:id="@+id/aPendientes"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20sp"
             android:text="Añadir a la lista de pendientes" />
 
         <Button
-            android:id="@+id/detalles"
+            android:id="@+id/aDetalles"
             android:layout_width="wrap_content"
             android:layout_marginBottom="20sp"
             android:layout_height="wrap_content"
             android:text="Ver detalles del producto" />
 
         <Button
-            android:id="@+id/aPendientes"
+            android:id="@+id/aLista"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Añadir nuevo producto" />

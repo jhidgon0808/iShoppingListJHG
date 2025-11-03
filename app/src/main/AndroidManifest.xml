@@ -31,6 +31,11 @@
         <activity
             android:name=".PendientesActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".EditarProductoActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

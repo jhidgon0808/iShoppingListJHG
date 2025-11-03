@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:padding="16dp">
 
-    <!-- Título para "Nombre del Producto" -->
     <TextView
         android:id="@+id/labelNombre"
         android:layout_width="wrap_content"
@@ -17,7 +16,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Valor para "Nombre del Producto" -->
     <TextView
         android:id="@+id/txtNombre"
         android:layout_width="0dp"
@@ -29,7 +27,6 @@
         app:layout_constraintTop_toBottomOf="@+id/labelNombre"
         tools:text="Galleta" />
 
-    <!-- Título para "Nota del producto" -->
     <TextView
         android:id="@+id/labelNota"
         android:layout_width="wrap_content"
@@ -41,7 +38,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtNombre" />
 
-    <!-- Valor para "Nota del producto" -->
     <TextView
         android:id="@+id/txtNota"
         android:layout_width="0dp"
@@ -53,7 +49,6 @@
         app:layout_constraintTop_toBottomOf="@+id/labelNota"
         tools:text="Marca principe" />
 
-    <!-- Título para "Estado de compra" -->
     <TextView
         android:id="@+id/labelEstado"
         android:layout_width="wrap_content"
@@ -65,7 +60,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtNota" />
 
-    <!-- Valor para "Estado de compra" -->
     <TextView
         android:id="@+id/txtEstado"
         android:layout_width="0dp"
@@ -77,7 +71,6 @@
         app:layout_constraintTop_toBottomOf="@+id/labelEstado"
         tools:text="Se necesita comprar" />
 
-    <!-- Botón "Editar" -->
     <Button
         android:id="@+id/btnEditar"
         android:layout_width="0dp"
@@ -88,7 +81,6 @@
         app:layout_constraintEnd_toStartOf="@+id/btnVolver"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Botón "Volver a inicio" -->
     <Button
         android:id="@+id/btnVolver"
         android:layout_width="0dp"

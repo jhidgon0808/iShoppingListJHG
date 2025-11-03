@@ -1,4 +1,3 @@
-// Archivo: MainActivity.java
 package es.iescarrillo.ishoppinglist;
 
 import android.content.Intent;
@@ -18,41 +17,37 @@ public class MainActivity extends AppCompatActivity {
 
     Spinner spinner;
     Button btnDetalles, btnAddProducto, btnAddPendiente;
-    ArrayList<Producto> listaDeProductos; // Usamos tu clase Producto
+
+    public static ArrayList<Producto> listaDeProductos;
+
+    ArrayAdapter<Producto> adaptador;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // La importación de R.layout... ahora debe coincidir con el paquete de la app
-        // Ejemplo: es.iescarrillo.ishoppinglist.R
         setContentView(R.layout.activity_main);
 
-        // Enlazamos los elementos del layout
         spinner = findViewById(R.id.spinner);
-        btnDetalles = findViewById(R.id.detalles);
+        btnDetalles = findViewById(R.id.aDetalles); // ID Correcto del XML
         btnAddProducto = findViewById(R.id.aLista);
         btnAddPendiente = findViewById(R.id.aPendientes);
 
-        // Creamos el ArrayList y lo llenamos con objetos Producto completos
-        listaDeProductos = new ArrayList<>();
-        listaDeProductos.add(new Producto(1, "Galletas", "Marca principe", false));
-        listaDeProductos.add(new Producto(2, "Carne", "Filetes de ternera para la plancha", true));
-        listaDeProductos.add(new Producto(3, "Pescado", "Merluza fresca", false));
-        listaDeProductos.add(new Producto(4, "Queso", "Curado de oveja", true));
+        if (listaDeProductos == null) {
+            listaDeProductos = new ArrayList<>();
+            listaDeProductos.add(new Producto(1, "Galletas", "Marca principe", false));
+            listaDeProductos.add(new Producto(2, "Carne", "Filetes de ternera para la plancha", true));
+            listaDeProductos.add(new Producto(3, "Pescado", "Merluza fresca", false));
+            listaDeProductos.add(new Producto(4, "Queso", "Curado de oveja", true));
+        }
 
-        // Creamos el adaptador para el Spinner.
-        ArrayAdapter<Producto> adaptador = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, listaDeProductos);
+        adaptador = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, listaDeProductos);
         adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adaptador);
 
-        // Cuando seleccionamos algo del spinner
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                // Obtenemos el objeto Producto completo que ha sido seleccionado
                 Producto productoSeleccionado = (Producto) parent.getItemAtPosition(position);
-
-                // Mostramos el nombre del producto en el Toast
                 Toast.makeText(MainActivity.this, "Seleccionaste: " + productoSeleccionado.getNombre(), Toast.LENGTH_SHORT).show();
             }
 
@@ -62,33 +57,33 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        btnDetalles.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Obtenemos el objeto Producto completo del Spinner
-                Producto productoSeleccionado = (Producto) spinner.getSelectedItem();
-
+        btnDetalles.setOnClickListener(v -> {
+            Producto productoSeleccionado = (Producto) spinner.getSelectedItem();
+            if (productoSeleccionado != null) {
                 Intent intent = new Intent(MainActivity.this, DetallesActivity.class);
                 intent.putExtra("producto", productoSeleccionado);
-
                 startActivity(intent);
+            } else {
+                Toast.makeText(this, "No hay ningún producto seleccionado", Toast.LENGTH_SHORT).show();
             }
         });
 
-        btnAddProducto.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, AddProductoActivity.class);
-                startActivity(intent);
-            }
+        btnAddProducto.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, AddProductoActivity.class);
+            startActivity(intent);
         });
 
-        btnAddPendiente.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, PendientesActivity.class);
-                startActivity(intent);
-            }
+        btnAddPendiente.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, PendientesActivity.class);
+            startActivity(intent);
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (adaptador != null) {
+            adaptador.notifyDataSetChanged();
+        }
     }
 }
